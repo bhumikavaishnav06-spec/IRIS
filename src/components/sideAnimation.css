@@ -1,0 +1,127 @@
+/* SIDE POSITION */
+
+.side{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:140px;
+  height:200px;
+  pointer-events:none;
+}
+
+.left{ left:10px; }
+.right{ right:10px; }
+
+/* SCENE */
+
+.mini-scene{
+  position:relative;
+  width:100%;
+  height:100%;
+}
+
+/* ROAD LINE MOVEMENT */
+
+.mini-road-line{
+  position:absolute;
+  top:100px;
+  width:200%;
+  height:4px;
+  background: repeating-linear-gradient(
+    90deg,
+    white 0px,
+    white 20px,
+    transparent 20px,
+    transparent 40px
+  );
+
+  animation: roadMove 1s linear infinite;
+}
+
+@keyframes roadMove{
+  0%{ left:0 }
+  100%{ left:-40px }
+}
+
+/* CAR */
+
+.mini-car{
+  position:absolute;
+  width:28px;
+  height:14px;
+  background:#38bdf8;
+  border-radius:4px;
+  top:85px;
+
+  animation: moveCar 4s linear infinite;
+}
+
+/* HEADLIGHT */
+
+.light{
+  position:absolute;
+  right:-5px;
+  top:3px;
+  width:6px;
+  height:6px;
+  background:yellow;
+  border-radius:50%;
+  box-shadow:0 0 8px yellow;
+}
+
+/* Pothole */
+
+.mini-pothole{
+  position:absolute;
+  width:20px;
+  height:10px;
+  background:black;
+  border-radius:50%;
+  left:70%;
+  top:95px;
+}
+
+/* ALERT */
+
+.mini-alert{
+  position:absolute;
+  top:50px;
+  left:65%;
+  color:#ef4444;
+  font-size:14px;
+  opacity:0;
+
+  animation: alertShow 4s linear infinite;
+}
+
+/* CAR MOVEMENT (SMOOTH STOP) */
+
+@keyframes moveCar{
+  0%{
+    left:0;
+  }
+  50%{
+    left:60%;
+  }
+  70%{
+    left:65%; /* slow */
+  }
+  100%{
+    left:65%; /* stop */
+  }
+}
+
+/* ALERT TIMING */
+
+@keyframes alertShow{
+  0%{opacity:0;}
+  50%{opacity:0;}
+  70%{opacity:1;}
+  100%{opacity:0;}
+}
+
+/* REVERSE SIDE */
+
+.reverse{
+  transform: scaleX(-1);
+}
